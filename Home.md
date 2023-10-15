@@ -30,3 +30,27 @@ flowchart TB
     
     
 ```
+
+
+```mermaid
+flowchart TB
+    search(Search for tiles in supported area)
+    watch(watch for new tiles being published)
+    newdataevent(New tile found in the areas of interest)
+    download(Download image in usable layers e.g. visual IR sar)
+    tile(cut up image into complete tiles)
+    store(Store tiles in s3 in z/x/y/type-date.tif format)
+    newtileevent(New tile in s3)
+    detect(Run detection algorithms on tile)
+    storeresults(Store detected items in postgres)
+
+    search --> newdataevent
+    watch --> newdataevent
+    newdataevent --> download
+    download --> tile
+    tile --> store
+    store --> newtileevent
+    newtileevent --> detect
+    detect --> storeresults
+
+```
